@@ -1,0 +1,70 @@
+#1.create an array of daily sales values
+import numpy as np
+import pandas as pd
+sales = np.array([1200,1300,1400,1500,1600,1900,1800,2000])
+print("Daily sales:",sales)
+
+#2.find sum,mean,minimum and maximum.
+print("Sum of sales:" , np.sum(sales))
+print("Mean:" , np.mean(sales))
+print("Minimum:" , np.min(sales))
+print("Maximum:" , np.max(sales))
+
+#3.select sales greater than the average
+high_values = sales[sales>np.mean(sales)]
+print(high_values)
+
+#4.create a 2d array representing 3 students * 3 subject marks
+marks = np.array([
+    [85,90,95],
+    [78,90,95],
+    [90,98,92]
+])
+print("Marks:" , marks)
+
+#5.create a DataFrame with 5 employees :name,department and salary
+employees = np.array([
+    ['Asif','IT',50000],
+    ['Mohan','HR',45000],
+    ['Kaviya','AI',75000],
+    ['Riya','Finance',60000],
+    ['Ahamed','IT',34000]
+])
+print("Employees:")
+print(employees)
+
+#6.Add an annual_salary column
+monthly_salary = employees[:,2].astype(int)
+annual_salary = monthly_salary * 12
+print("Employee Details:")
+add_annual_salary = np.column_stack((employees,annual_salary))
+print(add_annual_salary)
+
+#7.save it using df.csv("employees.csv",index=False)
+df=pd.DataFrame(add_annual_salary,columns=['Name','Department','Salary','Annual salary'])
+df.to_csv("employee.csv",index=False)
+print(df)
+
+#8.Read the saved csv back into a new DataFrame.
+new_df = pd.read_csv("employee.csv")
+#Display only EmployeeName and salary.
+print(new_df[['Name','Salary']])
+
+#9.Filter employees from the IT department
+it_employees = new_df[new_df['Department']=='IT']
+print("IT Department Employees:")
+print(it_employees)
+
+#10.Find salary greater than 40,000 and experience above 2 years
+new_df['Experience'] = [3,1,4,2,5]
+slry = new_df[(new_df['Salary'] > 40000) & (new_df['Experience'] > 2)]
+print(slry)
+
+#11.sort salary from the highest to lowest
+print("Employees sorted by highest salary:")
+print(df.sort_values(by=['Salary'],ascending=False))
+
+#12.Display the first 5 records
+print(df.head(5))
+
+
